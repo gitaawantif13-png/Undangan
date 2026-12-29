@@ -1,0 +1,103 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Undangan Pernikahan Gita &amp; Yanuar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#541a24;--deep:#35101a;--ivory:#f3ece2;--ink:#3d2226;--gold:#c9a46c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font:19px/1.55 'Cormorant Garamond',Georgia,serif}
+main{max-width:480px;margin:auto;background:var(--ivory);text-align:center}
+section{padding:64px 28px}.dark{background:var(--wine);color:var(--ivory)}
+h1,h2,.s{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.2}h1{font-size:64px}h2{font-size:44px;margin-bottom:20px}
+a{color:inherit}.btn{display:inline-block;margin-top:16px;padding:12px 26px;border:1px solid var(--gold);border-radius:40px;background:var(--wine);color:var(--ivory);font:600 17px 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+#cover{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:var(--ivory);padding:calc(48px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));background:linear-gradient(to top right,transparent 49.8%,#c9a46c66 50%,transparent 50.2%),linear-gradient(to top left,transparent 49.8%,#c9a46c66 50%,transparent 50.2%),radial-gradient(#6b2531,#35101a);transition:transform 1s,visibility 1s}
+#cover.open{transform:translateY(-100%);visibility:hidden}
+#seal{width:108px;height:108px;border-radius:47% 53% 50% 50%;border:0;background:#e8cdb4;color:var(--wine);font:34px 'Pinyon Script',cursive;box-shadow:0 8px 22px #0008,inset 0 0 0 9px #dcbb9e;cursor:pointer}
+body.lock{overflow:hidden}
+.photo{width:100%;border-radius:200px 200px 8px 8px;display:block;margin:0 auto 18px}
+#count{display:flex;justify-content:center;gap:18px}#count b{display:block;font-size:40px}
+input,select,textarea{width:100%;margin:6px 0;padding:12px;border:1px solid #b99;border-radius:8px;background:#fff;color:var(--ink);font:17px 'Cormorant Garamond',serif}
+#list{margin-top:28px;max-height:360px;overflow:auto;text-align:left}#list div{border-top:1px solid #c9a46c88;padding:12px 0;overflow-wrap:anywhere}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:50%;margin:0;padding:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body class="lock">
+<div id="cover">
+ <div><p>Undangan Pernikahan</p><h1>Gita &amp; Yanuar</h1></div>
+ <button id="seal" aria-label="Buka undangan">G&amp;Y</button>
+ <div><p>Untuk Tn/Nn.</p><h3 id="guest">Tamu Undangan</h3><p>Ketuk segel untuk membuka</p></div>
+</div>
+<main>
+<section><p>The wedding of</p><h1>Gita &amp; Yanuar</h1><p data-t="date"></p>
+ <video src="prewedding.mp4" class="photo" muted loop playsinline autoplay onerror="this.hidden=true"></video></section>
+<section class="dark"><p>Dengan memohon rahmat Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.</p></section>
+<section>
+ <img class="photo" src="wanita.jpg" alt="Gita" onerror="this.hidden=true">
+ <h2 data-t="bride"></h2><p data-t="brideParents"></p><p class="s" style="font-size:48px;margin:20px">&amp;</p>
+ <img class="photo" src="pria.jpg" alt="Yanuar" onerror="this.hidden=true">
+ <h2 data-t="groom"></h2><p data-t="groomParents"></p></section>
+<section><h2>Galeri</h2><img src="galeri1.jpg" alt="Galeri foto 1" loading="lazy" style="width:100%;display:block;margin-top:12px;border-radius:8px"><img src="galeri2.jpg" alt="Galeri foto 2" loading="lazy" style="width:100%;display:block;margin-top:12px;border-radius:8px"><img src="galeri3.jpg" alt="Galeri foto 3" loading="lazy" style="width:100%;display:block;margin-top:12px;border-radius:8px"><img src="galeri4.jpg" alt="Galeri foto 4" loading="lazy" style="width:100%;display:block;margin-top:12px;border-radius:8px"></section>
+<section class="dark"><h2>Menuju hari bahagia</h2><div id="count"></div>
+ <a class="btn cal" target="_blank" rel="noopener">Simpan ke Google Calendar</a></section>
+<section><h2>Acara</h2><p><a class="cal" data-t="date" target="_blank" rel="noopener"></a></p>
+ <p><a class="map" data-t="venue" target="_blank" rel="noopener"></a></p>
+ <a class="btn map" target="_blank" rel="noopener">Buka Google Maps</a>
+ <iframe id="frame" title="Peta lokasi" loading="lazy" style="width:100%;height:260px;border:0;margin-top:24px"></iframe></section>
+<section class="dark"><h2>Konfirmasi kehadiran</h2>
+ <form id="form">
+  <input name="nama" placeholder="Nama lengkap" maxlength="80" required>
+  <select name="hadir" required><option value="">Kehadiran</option><option>Hadir</option><option>Tidak Hadir</option></select>
+  <input name="jumlah" type="number" min="1" max="5" value="1" aria-label="Jumlah tamu">
+  <textarea name="ucapan" rows="4" maxlength="500" placeholder="Ucapan dan doa" required></textarea>
+  <button class="btn">Kirim konfirmasi</button><p id="status" role="status"></p>
+ </form></section>
+<section><h2>Ucapan &amp; doa</h2><div id="list">Belum ada ucapan.</div></section>
+<section class="dark"><h2>Ingin memberikan hadiah?</h2>
+ <p>BCA<br><b data-t="account" style="font-size:30px"></b><br>a.n. <span data-t="holder"></span></p>
+ <button class="btn copy" data-k="account">Salin nomor rekening</button>
+ <p style="margin-top:32px">Kirim kado ke<br><span data-t="gift"></span></p>
+ <button class="btn copy" data-k="gift">Salin alamat</button></section>
+<section><p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><h2 style="margin-top:24px">Gita &amp; Yanuar</h2></section>
+</main>
+<button id="music" class="btn" aria-label="Putar atau jeda musik" hidden>♫</button>
+<audio id="audio" src="musik.mp3" loop preload="metadata"></audio>
+<script>
+// ===== UBAH DATA DI SINI =====
+const C={
+ api:"", // tempel URL Web App Apps Script (berakhiran /exec)
+ start:"2029-05-07T09:00:00+07:00", end:"2029-05-07T12:00:00+07:00",
+ date:"Senin, 07 Mei 2029, 09.00 WIB",
+ venue:"Gedung GBI", mapsQuery:"Gedung GBI Kota Banjar",
+ mapsLink:"", // opsional: link "Bagikan" dari Google Maps
+ bride:"Gita Awanti Firdaus", brideParents:"Putri dari Bapak Edi & Ibu Waryati, S. Pd.i",
+ groom:"Yanuar Firdaus Paturrahman", groomParents:"Putra dari Bapak Suhyan & Ibu Dede Rokayah",
+ account:"2030828502", holder:"Gita Awanti Firdaus",
+ gift:"Dsn. Randegan, Mekarharja, Kota Banjar"
+};
+const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
+all("[data-t]").forEach(e=>e.textContent=C[e.dataset.t]);
+const to=(new URLSearchParams(location.search).get("to")||"").slice(0,80);
+if(to){$("#guest").textContent=to;$("#form").nama.value=to}
+const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,"");
+const cal="https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:"Pernikahan Gita & Yanuar",dates:z(C.start)+"/"+z(C.end),location:C.venue+", "+C.mapsQuery,details:"Undangan pernikahan "+C.bride+" & "+C.groom});
+all(".cal").forEach(a=>a.href=cal);
+const q=encodeURIComponent(C.mapsQuery);
+all(".map").forEach(a=>a.href=C.mapsLink||"https://www.google.com/maps/search/?api=1&query="+q);
+$("#frame").src="https://maps.google.com/maps?q="+q+"&output=embed";
+function tick(){let s=Math.max(0,Math.floor((new Date(C.start)-Date.now())/1000));
+ $("#count").innerHTML=[["Hari",86400],["Jam",3600],["Menit",60],["Detik",1]].map(([n,u])=>{const v=Math.floor(s/u);s%=u;return`<div><b>${v}</b>${n}</div>`}).join("")}
+tick();setInterval(tick,1000);
+const audio=$("#audio"),music=$("#music");
+audio.onloadedmetadata=()=>music.hidden=false;
+music.onclick=()=>audio.paused?audio.play():audio.pause();
+$("#seal").onclick=()=>{$("#cover").classList.add("open");document.body.classList.remove("lock");audio.play().catch(()=>{})};
+all(".copy").forEach(b=>b.onclick=async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(C[b.dataset.k]);b.textContent="Tersalin"}catch{b.textContent="Gagal, salin manual"}setTimeout(()=>b.textContent=t,2000)});
+async function load(){if(!C.api)return;try{const d=await(await fetch(C.api)).json();if(!d.length)return;
+ $("#list").replaceChildren(...d.map(x=>{const v=document.createElement("div"),n=document.createElement("b"),p=document.createElement("p");n.textContent=x.nama;p.textContent=x.ucapan;v.append(n,p);return v}))}catch(e){console.warn(e)}}
+load();setInterval(load,20000);
+$("#form").onsubmit=async e=>{e.preventDefault();const f=e.target,s=$("#status"),b=f.querySelector("button");
+ if(!C.api){s.textContent="RSVP belum tersambung ke Google Sheets.";return}
+ b.disabled=true;s.textContent="Mengirim…";
+ try{const r=await(await fetch(C.api,{method:"POST",body:new URLSearchParams(new FormData(f))})).json();if(!r.ok)throw 0;s.textContent="Terima kasih, konfirmasi terkirim.";f.reset();load()}
+ catch{s.textContent="Belum terkirim. Periksa koneksi lalu coba lagi."}b.disabled=false};
+</script></body></html>
